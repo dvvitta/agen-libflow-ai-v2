@@ -46,6 +46,16 @@ def renew_book_loan(loan_id: str) -> dict:
 
 
 @mcp.tool()
+def list_my_loans(nim: str) -> list[dict]:
+    """Tampilkan daftar buku yang sedang dipinjam beserta jatuh tempo dan kode transaksi."""
+    return [
+        loan
+        for loan in library_service.list_loans(nim=nim)
+        if loan.get("status") == "ACTIVE"
+    ]
+
+
+@mcp.tool()
 def check_room_availability(booking_date: str, start_hour: int, end_hour: int, attendees: int = 1, room_id: str = "") -> dict:
     """Cek ketersediaan ruang rapat serta sarankan ruang atau jam alternatif bila bentrok."""
     return library_service.check_room_availability(
@@ -55,6 +65,26 @@ def check_room_availability(booking_date: str, start_hour: int, end_hour: int, a
         attendees=attendees,
         room_id=room_id or None,
     )
+
+
+@mcp.tool()
+def get_room_detail(room_id: str) -> dict:
+    """Ambil detail satu ruang rapat (nama, lantai, kapasitas, dan fasilitas)."""
+    target_id = room_id.strip().upper()
+    rooms = library_service.list_rooms()
+    matched = next(
+        (room for room in rooms if str(room.get("room_id", "")).upper() == target_id),
+        None,
+    )
+    if not matched:
+        return {"error": f"Ruang '{room_id}' tidak ditemukan."}
+    return {
+        "room_id": matched.get("room_id"),
+        "name": matched.get("name"),
+        "floor": matched.get("floor"),
+        "capacity": matched.get("capacity"),
+        "facilities": matched.get("facilities", []),
+    }
 
 
 @mcp.tool()

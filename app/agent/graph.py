@@ -16,6 +16,7 @@ from app.agent.schemas import (
     MyLoansInput,
     PolicySearchInput,
     RenewLoanInput,
+    RoomDetailInput,
     SearchBooksInput,
 )
 from app.agent.state import AgentState
@@ -84,6 +85,17 @@ TOOL_DEFINITIONS: list[dict[str, Any]] = [
             "name": "check_room_availability",
             "description": "Cek ketersediaan ruang rapat pada tanggal dan jam tertentu, sekaligus menyarankan ruang atau jam alternatif bila bentrok.",
             "parameters": CheckRoomInput.model_json_schema(),
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "get_room_detail",
+            "description": (
+                "Ambil detail satu ruang rapat (nama, lantai, kapasitas, dan fasilitas) "
+                "berdasarkan room_id."
+            ),
+            "parameters": RoomDetailInput.model_json_schema(),
         },
     },
     {
@@ -232,6 +244,30 @@ def _dispatch_tool(
                 tracer,
                 name,
             )
+
+        elif name == "get_room_detail":
+            args = RoomDetailInput.model_validate(parsed_json)
+            target_id = args.room_id.strip().upper()
+            rooms = _run_with_retry(
+                lambda: library_service.list_rooms(),
+                tracer,
+                name,
+                on_event,
+            )
+            matched = next(
+                (r for r in rooms if str(r.get("room_id", "")).upper() == target_id),
+                None,
+            )
+            if not matched:
+                result = {"error": f"Ruang '{args.room_id}' tidak ditemukan."}
+            else:
+                result = {
+                    "room_id": matched.get("room_id"),
+                    "name": matched.get("name"),
+                    "floor": matched.get("floor"),
+                    "capacity": matched.get("capacity"),
+                    "facilities": matched.get("facilities", []),
+                }
 
         elif name == "book_meeting_room":
             args = BookRoomInput.model_validate(parsed_json)
