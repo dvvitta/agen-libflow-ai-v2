@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+*.swp
+__pycache__/
+*.py[cod]
+*.db
+*.db-shm
+*.db-wal
+.venv/
+output/*.pdf
+.pytest_cache/
+libflow_ai.egg-info/

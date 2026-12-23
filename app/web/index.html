@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LibFlow — Universitas Harkat Negeri</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#FAF9F7',
+            uhn: {
+              50: '#F9F0F2',
+              100: '#F2DDE1',
+              600: '#84192E',
+              700: '#6B1224',
+              800: '#500D1B',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #FAF9F7;
+      color: #18181B;
+      -webkit-font-smoothing: antialiased;
+    }
+    .soft-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
+    .soft-scroll::-webkit-scrollbar-thumb { background: #E4E4E7; border-radius: 99px; }
+
+    /* Toggle switch */
+    .switch { position: relative; display: inline-block; width: 38px; height: 22px; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute; inset: 0; cursor: pointer;
+      background-color: #E4E4E7; border-radius: 99px; transition: .2s;
+    }
+    .slider:before {
+      content: ""; position: absolute; height: 16px; width: 16px;
+      left: 3px; bottom: 3px; background: #fff; border-radius: 50%;
+      box-shadow: 0 1px 2px rgba(0,0,0,.15); transition: .2s;
+    }
+    .switch input:checked + .slider { background-color: #DC2626; }
+    .switch input:checked + .slider:before { transform: translateX(16px); }
+
+    /* Markdown output */
+    .md-content { line-height: 1.65; color: #27272A; }
+    .md-content p { margin-bottom: 0.6rem; }
+    .md-content p:last-child { margin-bottom: 0; }
+    .md-content h1, .md-content h2, .md-content h3, .md-content h4 {
+      font-weight: 600; color: #18181B; margin: 0.85rem 0 0.35rem; letter-spacing: -0.01em;
+    }
+    .md-content ul { list-style: disc; padding-left: 1.25rem; margin: 0.4rem 0; }
+    .md-content ol { list-style: decimal; padding-left: 1.25rem; margin: 0.4rem 0; }
+    .md-content li { margin: 0.2rem 0; }
+    .md-content code {
+      background: #F4F4F5; color: #6B1224; padding: 0.1rem 0.35rem;
+      border-radius: 0.3rem; font-size: 12.5px;
+    }
+    .md-content pre {
+      background: #18181B; color: #F4F4F5; padding: 0.75rem;
+      border-radius: 0.75rem; overflow-x: auto; margin: 0.5rem 0; font-size: 12.5px;
+    }
+    .md-content pre code { background: transparent; color: inherit; padding: 0; }
+    .md-content table {
+      width: 100%; border-collapse: collapse; margin: 0.7rem 0; font-size: 12.5px;
+      display: block; overflow-x: auto; border-radius: 0.65rem;
+    }
+    .md-content th {
+      background: #F9F0F2; color: #6B1224; font-weight: 600; text-align: left;
+      padding: 0.5rem 0.7rem; border-bottom: 1px solid #E4E4E7; white-space: nowrap;
+    }
+    .md-content td {
+      padding: 0.48rem 0.7rem; border-bottom: 1px solid #F0F0F2; vertical-align: top;
+    }
+    .md-content a { color: #6B1224; font-weight: 500; text-decoration: underline; text-underline-offset: 2px; }
+    .md-content blockquote {
+      border-left: 2px solid #6B1224; padding-left: 0.75rem; color: #52525B; margin: 0.5rem 0;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Minimal Top Bar -->
+  <header class="sticky top-0 z-20 bg-paper/85 backdrop-blur-md border-b border-zinc-200/70">
+    <div class="max-w-5xl mx-auto px-5 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <img src="/static/assets/logo-uhn.png" alt="UHN" class="h-8 w-8 object-contain shrink-0" />
+        <div class="min-w-0 leading-tight">
+          <div class="text-sm font-semibold tracking-tight text-zinc-900">LibFlow</div>
+          <div class="text-[11px] text-zinc-500 truncate">Universitas Harkat Negeri</div>
+        </div>
+      </div>
+
+      <!-- Segmented Navigation -->
+      <nav class="flex items-center bg-zinc-200/60 p-1 rounded-full">
+        <button id="btn-tab-chat" onclick="switchTab('chat')" class="px-4 py-1.5 text-xs font-semibold rounded-full bg-white text-zinc-900 shadow-sm transition">Chat</button>
+        <button id="btn-tab-katalog" onclick="switchTab('katalog')" class="px-4 py-1.5 text-xs font-medium rounded-full text-zinc-600 hover:text-zinc-900 transition">Katalog</button>
+        <button id="btn-tab-tower" onclick="switchTab('tower')" class="px-4 py-1.5 text-xs font-medium rounded-full text-zinc-600 hover:text-zinc-900 transition flex items-center gap-1.5">
+          Kontrol
+          <span id="pending-badge" class="hidden min-w-[16px] h-4 px-1 text-[10px] font-bold rounded-full bg-amber-500 text-white inline-flex items-center justify-center">0</span>
+        </button>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button onclick="resetDemo()" title="Reset database demo" class="text-xs text-zinc-400 hover:text-zinc-800 px-2 py-1 rounded-lg transition">Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-5">
+    <!-- TAB 1: CHAT (Default, Spacious & Calm) -->
+    <section id="view-chat" class="flex flex-col min-h-[calc(100vh-4rem)] max-w-3xl mx-auto">
+      <!-- Message Stream -->
+      <div id="chat-log" class="flex-1 py-8 space-y-6">
+        <!-- Empty Welcome State -->
+        <div id="welcome-state" class="py-12 text-center space-y-6">
+          <img src="/static/assets/logo-uhn.png" alt="UHN" class="h-14 w-14 mx-auto object-contain opacity-95" />
+          <div class="space-y-1.5">
+            <h1 class="text-2xl font-semibold tracking-tight text-zinc-900">Ada yang bisa dibantu?</h1>
+            <p class="text-sm text-zinc-500">Pinjam buku atau pesan ruang rapat perpustakaan.</p>
+          </div>
+          <div class="flex flex-wrap justify-center gap-2 pt-2">
+            <button onclick="fillPrompt('Tolong pinjamkan buku Clean Code (BK-001).')" class="px-3.5 py-2 text-xs font-medium rounded-full bg-white border border-zinc-200 text-zinc-700 hover:border-uhn-600/40 hover:text-uhn-700 transition shadow-xs">Pinjam Clean Code</button>
+            <button onclick="fillPrompt('Cari buku kategori AI & ML yang masih tersedia.')" class="px-3.5 py-2 text-xs font-medium rounded-full bg-white border border-zinc-200 text-zinc-700 hover:border-uhn-600/40 hover:text-uhn-700 transition shadow-xs">Buku AI & ML</button>
+            <button onclick="fillPrompt('Booking Ruang Harkat B besok jam 13.00–15.00 untuk 6 orang.')" class="px-3.5 py-2 text-xs font-medium rounded-full bg-white border border-zinc-200 text-zinc-700 hover:border-uhn-600/40 hover:text-uhn-700 transition shadow-xs">Ruang RM-B besok</button>
+            <button onclick="fillPrompt('Booking Ruang Kolaborasi C besok jam 09.00–12.00 untuk 10 orang keperluan workshop.')" class="px-3.5 py-2 text-xs font-medium rounded-full bg-white border border-amber-200 text-amber-800 hover:bg-amber-50 transition shadow-xs">Ruang &gt; 2 jam (Izin)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sticky Floating Composer -->
+      <div class="sticky bottom-0 pb-6 pt-3 bg-gradient-to-t from-paper via-paper to-transparent">
+        <div class="bg-white rounded-2xl border border-zinc-200/90 shadow-sm p-2.5 space-y-2">
+          <form onsubmit="sendMessage(event)" class="flex items-center gap-2">
+            <input id="chat-input" type="text" placeholder="Tulis pesan..." autocomplete="off"
+              class="flex-1 bg-transparent px-2.5 py-1.5 text-sm text-zinc-900 placeholder-zinc-400 focus:outline-none" required />
+            <button id="send-btn" type="submit" aria-label="Kirim"
+              class="h-9 w-9 rounded-xl bg-uhn-700 hover:bg-uhn-800 text-white flex items-center justify-center transition disabled:opacity-40 shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+          </form>
+          <div class="flex items-center justify-between px-2 pt-1 border-t border-zinc-100">
+            <div class="flex items-center gap-2 min-w-0">
+              <select id="member-select" class="text-[11px] font-medium text-zinc-600 bg-transparent hover:text-zinc-900 focus:outline-none cursor-pointer truncate max-w-[230px]"></select>
+              <span id="member-status-pill" class="text-[10px]"></span>
+            </div>
+            <span id="meta-model" class="text-[10px] font-mono text-zinc-400 hidden sm:inline">deepseek-v4.1-flash-1017</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: KATALOG (Buku & Ruang) -->
+    <section id="view-katalog" class="hidden py-8 space-y-8">
+      <!-- Buku -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-semibold tracking-tight text-zinc-900">Buku</h2>
+          <span id="catalog-fault-indicator" class="hidden text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-red-50 text-red-700">API Gangguan</span>
+        </div>
+        <div class="bg-white rounded-2xl border border-zinc-200/80 overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left">
+              <thead class="text-[11px] text-zinc-400 font-medium border-b border-zinc-100">
+                <tr>
+                  <th class="px-5 py-3">Kode</th>
+                  <th class="px-5 py-3">Judul</th>
+                  <th class="px-5 py-3">Rak</th>
+                  <th class="px-5 py-3 text-right">Status</th>
+                </tr>
+              </thead>
+              <tbody id="books-tbody" class="divide-y divide-zinc-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ruang Rapat -->
+      <div class="space-y-3">
+        <h2 class="text-base font-semibold tracking-tight text-zinc-900">Ruang Rapat</h2>
+        <div id="rooms-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+      </div>
+
+      <!-- Booking Aktif -->
+      <div class="space-y-3">
+        <h2 class="text-base font-semibold tracking-tight text-zinc-900">Jadwal Terpakai</h2>
+        <div class="bg-white rounded-2xl border border-zinc-200/80 overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left">
+              <thead class="text-[11px] text-zinc-400 font-medium border-b border-zinc-100">
+                <tr>
+                  <th class="px-5 py-3">Ruang</th>
+                  <th class="px-5 py-3">Waktu</th>
+                  <th class="px-5 py-3">Pemesan</th>
+                  <th class="px-5 py-3 text-right">Bukti</th>
+                </tr>
+              </thead>
+              <tbody id="bookings-tbody" class="divide-y divide-zinc-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: KONTROL (Quiet Observability & HITL) -->
+    <section id="view-tower" class="hidden py-8 space-y-8">
+      <!-- Quiet Metrics -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="bg-white rounded-2xl border border-zinc-200/80 p-4">
+          <div class="text-[11px] text-zinc-400 font-medium">Latensi</div>
+          <div id="m-latency" class="text-2xl font-semibold tracking-tight text-zinc-900 mt-1 tabular-nums">—</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-zinc-200/80 p-4">
+          <div class="text-[11px] text-zinc-400 font-medium">Token</div>
+          <div id="m-tokens" class="text-2xl font-semibold tracking-tight text-zinc-900 mt-1 tabular-nums">—</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-zinc-200/80 p-4">
+          <div class="text-[11px] text-zinc-400 font-medium">Tool MCP</div>
+          <div id="m-tools" class="text-2xl font-semibold tracking-tight text-uhn-700 mt-1 tabular-nums">—</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-zinc-200/80 p-4">
+          <div class="text-[11px] text-zinc-400 font-medium">Retry</div>
+          <div id="m-retries" class="text-2xl font-semibold tracking-tight text-amber-600 mt-1 tabular-nums">—</div>
+        </div>
+      </div>
+
+      <!-- HITL Approvals -->
+      <div class="bg-white rounded-2xl border border-zinc-200/80 p-5 space-y-3">
+        <h2 class="text-sm font-semibold text-zinc-900">Persetujuan Pustakawan</h2>
+        <div id="approvals-list" class="divide-y divide-zinc-100 text-sm text-zinc-500">
+          Tidak ada antrian.
+        </div>
+      </div>
+
+      <!-- Clean Step Timeline -->
+      <div class="bg-white rounded-2xl border border-zinc-200/80 p-5 space-y-3">
+        <h2 class="text-sm font-semibold text-zinc-900">Alur Terakhir</h2>
+        <div id="trace-timeline" class="space-y-2 text-xs text-zinc-500">
+          Belum ada aktivitas.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js?v=6"></script>
+</body>
+</html>
