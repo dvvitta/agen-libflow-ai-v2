@@ -29,6 +29,7 @@ class Settings(BaseSettings):
     max_agent_steps: int = 8
     max_room_duration_hours: float = 2.0
     max_fine_auto_allow: int = 0
+    max_booking_days_ahead: int = 7
 
     database_path: str = "data/libflow.db"
     pdf_output_dir: str = "output"
