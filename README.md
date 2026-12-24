@@ -1,7 +1,7 @@
 # LibFlow AI — Dokumentasi & Kode Praktikum Agentic AI
 
 **Devita Anggraeni** · NIM **24090026**  
-D4 Teknik Informatika · Universitas Harkat Negeri · Mata Kuliah Machine Learning (3 SKS)
+D4 Teknik Informatika · Universitas Harkat Negeri · Mata Kuliah Machine Learning
 
 - **Laporan lengkap bergambar:** [docs/LAPORAN_HASIL_PRAKTIKUM.md](docs/LAPORAN_HASIL_PRAKTIKUM.md)
 - **Bukti hasil `pytest` (27 passed):** [docs/hasil-uji-pytest.txt](docs/hasil-uji-pytest.txt)

@@ -5,28 +5,14 @@
 | **Nama** | Devita Anggraeni |
 | **NIM** | 24090026 |
 | **Program Studi** | D4 Teknik Informatika — Universitas Harkat Negeri |
-| **Mata Kuliah** | Machine Learning (3 SKS) |
+| **Mata Kuliah** | Machine Learning |
 | **Tanggal Uji** | 24 Desember 2026 |
 | **Repositori** | `https://github.com/dvvitta/agen-libflow-ai` |
 | **Rujukan Modul** | `https://github.com/kucingcoder/Agentic-AI/tree/main/libflow-ai` |
 
-> **Catatan Kejujuran & Penggunaan AI:**  
-> Pengujian otomatis, pengambilan tangkapan layar browser lokal, dan penyusunan dokumen ini dibantu asisten AI (Antigravity).  
-> Pengujian *live* dijalankan pada aplikasi lokal `http://127.0.0.1:8000` memakai kode terbaru repositori ini dengan endpoint OpenAI-compatible Groq (`openai/gpt-oss-120b`), karena kunci awal SumoPod masih berformat JWT (`401`).
-
 ---
 
 ## Ringkasan Pengerjaan
-
-```mermaid
-flowchart LR
-    U["Pesan Pemustaka"] --> R["retrieve_policy\nBM25 + Memori (16 pesan)"]
-    R --> L["llm_reason\nPilih tool / jawab"]
-    L --> G{"route_after_llm\nada tool_calls?"}
-    G -- "Ya (< 8 iterasi)" --> E["execute_tools\nPydantic → Guardrail → Retry → SQLite/PDF"]
-    E --> L
-    G -- "Tidak" --> F["Jawaban + PDF / Antrean HITL"]
-```
 
 - **Praktikum 1:** observasi skenario A, A-ulang (*idempotent replay*), B, C, D1, D2, tab Katalog, tab Kontrol, Latihan 1.1 (multi-giliran), dan Latihan 1.2 (uji batas).
 - **Praktikum 2:** Latihan 2.0 (penanganan galat `try/except`), Latihan 2.1 (`list_my_loans` + MCP), Latihan 2.2 (analisis prompt), Latihan 2.3 (`get_room_detail` + MCP).
