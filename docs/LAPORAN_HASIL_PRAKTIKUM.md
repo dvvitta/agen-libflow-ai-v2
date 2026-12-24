@@ -6,7 +6,7 @@
 | **NIM** | 24090026 |
 | **Program Studi** | D4 Teknik Informatika — Universitas Harkat Negeri |
 | **Mata Kuliah** | Machine Learning |
-| **Repositori** | `https://github.com/dvvitta/agen-libflow-ai` |
+| **Repositori** | `https://github.com/dvvitta/agen-libflow-ai-v2` |
 | **Rujukan Modul** | `https://github.com/kucingcoder/Agentic-AI/tree/main/libflow-ai` |
 
 ---
