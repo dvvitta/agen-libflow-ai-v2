@@ -1,0 +1,38 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/devita/Documents/Semester 5/Machine Learning/Agentic-AI fikri/libflow-ai/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/devita/Documents/Semester 5/Machine Learning/Agentic-AI fikri/libflow-ai
+configfile: pyproject.toml
+testpaths: tests
+plugins: langsmith-0.18.0, anyio-4.16.0
+collecting ... collected 27 items
+
+tests/test_guardrails.py::test_borrow_guardrail_flags_fine PASSED        [  3%]
+tests/test_guardrails.py::test_borrow_guardrail_allows_clean_member PASSED [  7%]
+tests/test_guardrails.py::test_booking_guardrail_flags_over_two_hours PASSED [ 11%]
+tests/test_guardrails.py::test_booking_guardrail_allows_two_hours_clean PASSED [ 14%]
+tests/test_latihan.py::test_booking_terlalu_jauh_butuh_persetujuan PASSED [ 18%]
+tests/test_latihan.py::test_booking_besok_lolos PASSED                   [ 22%]
+tests/test_library_service.py::test_borrow_book_updates_stock_and_is_idempotent PASSED [ 25%]
+tests/test_library_service.py::test_borrow_book_blocked_for_member_with_fine PASSED [ 29%]
+tests/test_library_service.py::test_room_booking_detects_conflict_and_suggests_alternatives PASSED [ 33%]
+tests/test_library_service.py::test_room_booking_idempotent_and_pdf_created PASSED [ 37%]
+tests/test_library_service.py::test_fault_injection_raises_service_unavailable PASSED [ 40%]
+tests/test_library_service.py::test_thread_memory_persists_in_order PASSED [ 44%]
+tests/test_praktikum.py::test_policy_retriever_bm25_matches_relevant_docs PASSED [ 48%]
+tests/test_praktikum.py::test_run_library_agent_uses_multi_turn_memory PASSED [ 51%]
+tests/test_praktikum.py::test_run_library_agent_respects_max_agent_steps PASSED [ 55%]
+tests/test_praktikum.py::test_fastapi_meta_and_state_endpoints PASSED    [ 59%]
+tests/test_praktikum.py::test_latihan_2_0_llm_error_handled_gracefully PASSED [ 62%]
+tests/test_praktikum.py::test_tool_definitions_include_list_my_loans_and_get_room_detail PASSED [ 66%]
+tests/test_praktikum.py::test_dispatch_list_my_loans_filters_active_only PASSED [ 70%]
+tests/test_praktikum.py::test_dispatch_get_room_detail_found_and_missing PASSED [ 74%]
+tests/test_praktikum.py::test_dispatch_pydantic_validation_and_unknown_tool PASSED [ 77%]
+tests/test_praktikum.py::test_mcp_server_list_my_loans_and_get_room_detail PASSED [ 81%]
+tests/test_praktikum.py::test_latihan_3_1_hitl_approve_room_and_reject_borrow PASSED [ 85%]
+tests/test_praktikum.py::test_latihan_3_2_max_room_duration_single_source_of_truth PASSED [ 88%]
+tests/test_praktikum.py::test_latihan_3_3_max_booking_days_ahead_boundaries_and_dispatch PASSED [ 92%]
+tests/test_praktikum.py::test_latihan_3_4_fault_injection_retry_and_recovery PASSED [ 96%]
+tests/test_praktikum.py::test_latihan_3_4_dispatch_idempotency_borrow_and_room PASSED [100%]
+
+============================= 27 passed in 11.85s ==============================

@@ -1,81 +1,30 @@
-# LibFlow AI — Perpustakaan Universitas Harkat Negeri
+# LibFlow AI — Dokumentasi & Kode Praktikum Agentic AI
 
-Aplikasi **Agentic AI** pengelolaan **Buku** & **Ruang Rapat** menggunakan **DeepSeek (SumoPod)**, **LangGraph**, **MCP**, **Pydantic v2**, **FastAPI**, **SQLite**, dan **ReportLab PDF**.
+**Devita Anggraeni** · NIM **24090026**  
+D4 Teknik Informatika · Universitas Harkat Negeri · Mata Kuliah Machine Learning (3 SKS)
 
-## Prasyarat (Windows)
-- **Python 3.11+** (centang **Add python.exe to PATH** saat install)
-- **`uv`** *(disarankan)* — install lewat PowerShell:
-  ```powershell
-  powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
-  ```
-  *(Tutup lalu buka ulang PowerShell setelah selesai install.)*
-
-## Cara Menjalankan di Windows (PowerShell)
-
-### Opsi 1 — Pakai `uv` *(paling cepat)*
-```powershell
-cd libflow-ai
-copy .env.example .env      # lalu buka .env & isi SUMOPOD_API_KEY
-uv venv
-uv pip install -e ".[dev]"
-uv run python -m app.main
-```
-
-### Opsi 2 — Tanpa `uv` (pakai `pip` bawaan Python)
-```powershell
-cd libflow-ai
-copy .env.example .env      # lalu buka .env & isi SUMOPOD_API_KEY
-python -m venv .venv
-.venv\Scripts\Activate.ps1
-pip install -e ".[dev]"
-python -m app.main
-```
-
-> Jika PowerShell menolak `Activate.ps1` (error *execution policy*), jalankan sekali:
-> ```powershell
-> Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
-> ```
-
-Buka **`http://127.0.0.1:8000`** di browser. Database SQLite dan data awal otomatis dibuat saat server pertama kali menyala.
-
-## Konfigurasi `.env`
-```env
-SUMOPOD_BASE_URL=https://ai.sumopod.com/v1
-SUMOPOD_API_KEY=<isi-api-key-sumopod>
-DEEPSEEK_MODEL=deepseek-v4.1-flash-1017
-APP_HOST=127.0.0.1
-APP_PORT=8000
-```
-
-## Fitur di Browser
-- **Chat**: tanya/pinjam buku & booking ruang rapat dengan **live step checklist**, **memori percakapan (SQLite)**, dan **unduh PDF bukti resmi** bertanda tangan Kaprodi.
-- **Katalog**: daftar buku, ruang rapat, dan jadwal terpakai real-time.
-- **Kontrol**: pantau latensi/token/tool MCP dan **Persetujuan Pustakawan (HITL)**.
-
-## Tips Demo di Kelas
-- **Akses bersama lewat Wi-Fi kampus** (Windows):
-  ```powershell
-  uv run uvicorn app.main:app --host 0.0.0.0 --port 8000
-  ```
-  Cek IP laptop dengan `ipconfig`, lalu mahasiswa buka `http://<IPv4-laptop-dosen>:8000`.
-- **Reset data demo**: klik tombol **Reset** di pojok kanan atas browser.
-- **Unit test** (tanpa token API): `uv run pytest`
-- **MCP Server** (opsional): `uv run python -m app.mcp_server.server`
+- **Laporan lengkap bergambar:** [docs/LAPORAN_HASIL_PRAKTIKUM.md](docs/LAPORAN_HASIL_PRAKTIKUM.md)
+- **Bukti hasil `pytest` (27 passed):** [docs/hasil-uji-pytest.txt](docs/hasil-uji-pytest.txt)
+- **Folder screenshot live:** [docs/screenshots/](docs/screenshots/)
+- **Kode sumber rujukan:** [kucingcoder/Agentic-AI (`libflow-ai`)](https://github.com/kucingcoder/Agentic-AI/tree/main/libflow-ai)
+- **Demo daring rujukan:** [https://agentic.nouren.web.id/](https://agentic.nouren.web.id/)
 
 ---
 
-<details>
-<summary>Pengguna macOS / Linux</summary>
+## Pengembangan yang Dikerjakan
+
+- **Praktikum 1:** observasi skenario A–D, percakapan multi-giliran (`chat_messages`), uji batas layanan (`graph.py:424`), dan analisis metrik token/latensi.
+- **Praktikum 2:** tool **`list_my_loans`** (filter `ACTIVE`) & **`get_room_detail`** (*case-insensitive*) pada LangGraph (`schemas.py`, `graph.py`) dan server MCP (`mcp_server/server.py`).
+- **Praktikum 3:** perbaikan *single source of truth* **`max_room_duration_hours`** (`library_service.py`), guardrail baru **`max_booking_days_ahead = 7`** (`config.py`, `guardrails.py`, `graph.py`), serta 15 unit/integration test baru di `tests/test_praktikum.py`.
+
+## Cara Menjalankan
 
 ```bash
-cd libflow-ai
-cp .env.example .env      # lalu isi SUMOPOD_API_KEY
+cp .env.example .env       # isi SUMOPOD_API_KEY (atau endpoint OpenAI-compatible lain)
 uv venv
 uv pip install -e ".[dev]"
-uv run python -m app.main
+uv run pytest -v           # berjalan tanpa API key (27 passed)
+uv run python -m app.main  # buka http://127.0.0.1:8000
 ```
-</details>
 
-## Materi Ajar
-- [docs/TECH_STACK.md](docs/TECH_STACK.md) — bedah teknologi & perbandingan framework
-- [docs/RUNDOWN_2SKS.md](docs/RUNDOWN_2SKS.md) — panduan sesi 100 menit & skenario demo
+> File `.env` sudah masuk `.gitignore` sehingga API key tidak pernah ikut ter-commit.
