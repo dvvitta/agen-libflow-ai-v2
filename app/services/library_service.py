@@ -3,6 +3,7 @@ import hashlib
 import json
 import uuid
 from pathlib import Path
+from app.config import get_settings
 from app.db.database import get_connection
 from app.services.pdf_service import generate_booking_pdf, generate_loan_pdf
 
@@ -378,9 +379,10 @@ def book_room(
             return res
 
         duration = end_hour - start_hour
-        if not bypass_approval and (duration > 2 or member["fine_amount"] > 0):
+        max_hours = get_settings().max_room_duration_hours
+        if not bypass_approval and (duration > max_hours or member["fine_amount"] > 0):
             raise BusinessRuleError(
-                "Booking memerlukan persetujuan Pustakawan (durasi > 2 jam atau anggota memiliki denda)."
+                f"Booking memerlukan persetujuan Pustakawan (durasi > {max_hours} jam atau anggota memiliki denda)."
             )
 
         conflict = conn.execute(
