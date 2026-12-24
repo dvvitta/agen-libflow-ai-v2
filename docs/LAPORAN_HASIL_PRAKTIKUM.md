@@ -6,7 +6,6 @@
 | **NIM** | 24090026 |
 | **Program Studi** | D4 Teknik Informatika — Universitas Harkat Negeri |
 | **Mata Kuliah** | Machine Learning |
-| **Tanggal Uji** | 24 Desember 2026 |
 | **Repositori** | `https://github.com/dvvitta/agen-libflow-ai` |
 | **Rujukan Modul** | `https://github.com/kucingcoder/Agentic-AI/tree/main/libflow-ai` |
 
